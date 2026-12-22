@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deterministic Browser Puzzle &amp; Tongits Card Rule Verifiers</title>
+<meta name="description" content="Interactive rule calculators for Filipino Tongits draw-call tiebreakers, 7-slot triple-tile lockup thresholds, 4-unit water sort split pours, and 144-tile Mahjong free edges.">
+<style>
+:root{--ink:#13292d;--muted:#4b6165;--bg:#f8faf9;--card:#fff;--line:#13292d22;--acc:#0f6a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:0 auto;padding:36px 22px 64px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 14px}
+h2{font-size:22px;margin:30px 0 10px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}
+a{color:var(--acc);font-weight:600;text-underline-offset:3px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+pre{background:#112327;color:#e7f6f4;padding:16px;border-radius:12px;overflow-x:auto}
+input,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line)}
+button{background:var(--acc);color:#fff;border:none;font-weight:600;cursor:pointer}
+</style></head><body><main>
+<span class="kicker">Game Design Math &amp; Rule Engines</span>
+<h1>Deterministic Browser Puzzle &amp; Card Rule Verifiers</h1>
+<p>Interactive checks for the exact arithmetic boundaries that keep browser card tables and sorting puzzles verifiable.</p>
+<div class="box">
+  <h2>1. Tongits Draw-Call Tiebreaker Simulator</h2>
+  <p>Caller must have exposed at least one meld. Unopened low hands cannot win a draw call, and an opened defender beats the caller on a tie.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+    <label>Seat 1 (Caller, Opened) pts <input id="p0" type="number" value="7" min="1" max="120"></label>
+    <label>Seat 2 (Opened) pts <input id="p1" type="number" value="7" min="1" max="120"></label>
+    <label>Seat 3 (Unopened) pts <input id="p2" type="number" value="1" min="1" max="120"></label>
+  </div>
+  <p id="tout" style="font-weight:700;margin:14px 0 0"></p>
+  <p style="margin:8px 0 0;font-size:14.5px">Live table &amp; drills: <a href="https://tongits.online/">play free Tongits online vs AI</a> · <a href="https://tongits.online/practice/discard-meld/">Tongits discard pickup and meld rules</a></p>
+</div>
+<div class="box">
+  <h2>2. 7-Slot Triple-Tile Tray &amp; Water Sort Peak-Slot Reference</h2>
+  <ul>
+    <li><strong>3 designs in a 7-slot tray</strong>: max <code>2 × 3 = 6</code> unpaired tiles → 7th pick always clears a triple (<a href="https://frogame.com/game/cozy-match/">Cozy Match 7-slot triple tile puzzle</a> · <a href="https://frogame.com/guides/cozy-match/">seven-slot triple-tile overlap rules</a>).</li>
+    <li><strong>4-unit water sort split pours</strong>: verify empty-tube chains on <a href="https://frogame.com/game/cozy-sort/">free online water sort puzzle (no download)</a> (<a href="https://frogame.com/originals/">Frogame Originals browser puzzle games</a>) and peak basket occupancy on <a href="https://puzzlegame.fans/en/guides/yarn-basket-space/">yarn sorting minimum basket slot calculation</a>.</li>
+    <li><strong>144-tile Mahjong &amp; offline commute checks</strong>: test open left/right edges on <a href="https://mahjong.host/practice/free-tiles/">which Mahjong Solitaire tiles are free to match</a> (<a href="https://mahjong.host/">free 144-tile Mahjong Solitaire online</a>) and airplane-mode recovery on <a href="https://findgame.net/en/guides/offline-puzzles/">5-minute offline commute puzzle checklist</a>.</li>
+    <li><strong>Cross-market puzzle charts</strong>: compare daily movement on <a href="https://greatgame.net/en/charts/">daily free iPhone game charts across 6 markets</a> and <a href="https://puzzlegame.fans/ja/rankings/">無料パズルゲームランキング（iPhone）</a>.</li>
+  </ul>
+</div>
+<script>
+function sim(){
+  const p0=Number(document.getElementById('p0').value)||0;
+  const p1=Number(document.getElementById('p1').value)||0;
+  const p2=Number(document.getElementById('p2').value)||0;
+  const w = p1 <= p0 ? `Seat 2 (Opened Defender, ${p1} pts) wins — beats Caller (${p0} pts)${p1===p0?' on defender tiebreak':''}; Seat 3 (${p2} pt, Unopened) excluded.` : `Seat 1 (Caller, ${p0} pts) wins against Seat 2 (${p1} pts); Seat 3 (${p2} pt, Unopened) excluded.`;
+  document.getElementById('tout').textContent = w;
+}
+['p0','p1','p2'].forEach(id=>document.getElementById(id).addEventListener('input',sim));sim();
+</script>
+</main></body></html>
